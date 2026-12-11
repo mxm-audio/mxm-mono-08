@@ -3,9 +3,6 @@
 The detail behind this folder's AGENTS.md: history, measurements, rationale and worked examples.
 AGENTS.md is the contract; this file is the reference it links to.
 
-*Since the split (2026-10-06):* the `plans/` cited below are the design history, in the private
-archive.
-
 ## The voice, its source and its one deviation
 
 The original 1973-card-set Model 208/218 voice as framework-free Rust: the separate-core complex

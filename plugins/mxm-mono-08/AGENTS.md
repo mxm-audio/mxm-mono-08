@@ -154,7 +154,7 @@ same whole semitones and octaves, on a step fader whole semitones coarse and the
   low-pass gate is not called a resonant filter; Complex timbre is not called pulse width; the routing
   and the sequencer remain accessible by parameters until the collection standard has honest roles.
 - Product-facing labels, descriptions and preset names use no maker/model names. Internal evidence
-  and fidelity decisions remain in the DSP and plan documents (the plans in the private archive).
+  and fidelity decisions remain in the DSP documents.
 
 # Work Guidance
 
