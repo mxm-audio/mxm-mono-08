@@ -13,7 +13,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use egui::Ui;
-use mxm_ui::space::SPACE_4;
+use mxm_ui::space::GUTTER;
 use mxm_ui::theme::Tokens;
 use nice_plug::context::gui::GuiContext;
 use nice_plug::prelude::*;
@@ -22,7 +22,7 @@ use crate::actions::TransientActions;
 use crate::params::MxmMono08Params;
 use crate::telemetry::{Telemetry, WAVEFORM_LEN};
 
-const REFERENCE: (u32, u32) = (1680, 999);
+const REFERENCE: (u32, u32) = (1514, 883);
 const MINIMUM: (u32, u32) = (540, 420);
 /// The keyboard cursor's card for the app bar's Output, outside the paging keys 0…16.
 const MASTER_CARD: u64 = 64;
@@ -248,7 +248,7 @@ pub fn panel(
         .frame(
             egui::Frame::new()
                 .fill(tokens.canvas)
-                .inner_margin(egui::Margin::same(SPACE_4 as i8)),
+                .inner_margin(egui::Margin::same(GUTTER as i8)),
         )
         .show(ui, |ui| {
             if *view == mxm_ui::paging::PARAMETERS {
@@ -579,7 +579,7 @@ mod tests {
         let widest = mxm_ui::flow::minimum_width(&synth)
             .max(mxm_ui::flow::minimum_width(&modulation))
             .max(mxm_ui::flow::minimum_width(&sequence));
-        assert!(widest + 2.0 * SPACE_4 <= MINIMUM.0 as f32);
+        assert!(widest + 2.0 * GUTTER <= MINIMUM.0 as f32);
     }
 
     #[test]

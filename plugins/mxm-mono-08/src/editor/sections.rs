@@ -566,12 +566,17 @@ fn caption_leaf(text: &str) -> Node<Leaf> {
 /// A destination's routes, `SPACE_3` below what precedes it. A route stack is a composite with a
 /// rule of its own — its floor is every route revealed — so it states its size (`stack_size`).
 fn routes_leaf(ui: &Ui, params: &MxmMono08Params, destination: usize) -> Node<Leaf> {
+    pad(SPACE_3, more_routes(ui, params, destination))
+}
+
+/// A target's routes under another's: the body's own rhythm, so a run of them reads as one list.
+fn more_routes(ui: &Ui, params: &MxmMono08Params, destination: usize) -> Node<Leaf> {
     let size = mxm_modulation_params::ui::stack_size(
         ui,
         mxm_mono_08_dsp::routing::DESTINATION_PANEL_NAMES[destination],
         &params.routes.cv(destination).routes(destination),
     );
-    pad(SPACE_3, stack_leaf(Leaf::Routes(destination), size))
+    stack_leaf(Leaf::Routes(destination), size)
 }
 
 fn inverter_leaf(ui: &Ui, params: &MxmMono08Params) -> Node<Leaf> {
@@ -686,7 +691,7 @@ pub fn card(ui: &Ui, index: usize, params: &MxmMono08Params, telemetry: &Telemet
             selector_leaf(params, "modtype"),
             toggle_leaf(params, "modkeyboard"),
             routes_leaf(ui, params, 1),
-            routes_leaf(ui, params, 3),
+            more_routes(ui, params, 3),
         ]),
         2 => stack(vec![
             display(Leaf::Waveform, visuals::WAVEFORM_HEIGHT),
@@ -705,7 +710,7 @@ pub fn card(ui: &Ui, index: usize, params: &MxmMono08Params, telemetry: &Telemet
             pad(SPACE_3, waves_leaf(params, "complexendpoint")),
             toggle_leaf(params, "complexkeyboard"),
             routes_leaf(ui, params, 0),
-            routes_leaf(ui, params, 2),
+            more_routes(ui, params, 2),
         ]),
         3 | 4 => {
             let gate = index - 3;
